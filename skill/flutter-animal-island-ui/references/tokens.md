@@ -22,9 +22,13 @@
 - primary: `#61D9CD`
 - text primary: `#F3EBD7`
 - text body: `#E7DEC9`
-- surface: `#26373C`
-- surface raised: `#31474E`
-- page background: `#162329`
+- border light: `#739085`
+- surface: `#25414A`
+- surface raised: `#3F6470`
+- surface soft: `#597C87`
+- surface muted: `#1C3139`
+- page background: `#09161D`
+- page background alt: `#14323C`
 
 ## 间距
 

@@ -1372,6 +1372,23 @@ class _BottomSheetOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.animalIslandTheme;
+    final selectedForeground = theme.mode == AnimalIslandThemeMode.day
+        ? const Color(0xFFFFFAED)
+        : const Color(0xFF0C1B22);
+    final selectedGradient = theme.mode == AnimalIslandThemeMode.day
+        ? const [Color(0xFF8ECF67), Color(0xFF72C9A6)]
+        : [theme.primaryHover, theme.primary];
+    final unselectedBackground = theme.mode == AnimalIslandThemeMode.day
+        ? const Color(0xFFF8F4E7)
+        : theme.surfaceMuted;
+    final unselectedBorder = theme.mode == AnimalIslandThemeMode.day
+        ? const Color(0xFFD8CDB8)
+        : theme.borderLight;
+    final shadowColor = theme.mode == AnimalIslandThemeMode.day
+        ? (selected ? const Color(0x665E7C46) : const Color(0x22556345))
+        : theme.buttonShadow.withValues(alpha: selected ? 0.52 : 0.34);
+
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -1379,17 +1396,26 @@ class _BottomSheetOptionTile extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFF8ECF67) : const Color(0xFFF8F4E7),
+          gradient: selected
+              ? LinearGradient(
+                  colors: selectedGradient,
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                )
+              : null,
+          color: selected ? null : unselectedBackground,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: selected ? const Color(0xFFFDF8EA) : const Color(0xFFD8CDB8),
+            color: selected
+                ? theme.mode == AnimalIslandThemeMode.day
+                      ? const Color(0xFFFDF8EA)
+                      : theme.primarySoft
+                : unselectedBorder,
             width: 2,
           ),
           boxShadow: [
             BoxShadow(
-              color: selected
-                  ? const Color(0x665E7C46)
-                  : const Color(0x22556345),
+              color: shadowColor,
               blurRadius: 0,
               offset: Offset(0, selected ? 4 : 2),
             ),
@@ -1401,16 +1427,16 @@ class _BottomSheetOptionTile extends StatelessWidget {
               child: Text(
                 label,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: selected ? const Color(0xFFFFFAED) : null,
+                  color: selected ? selectedForeground : theme.textBody,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                 ),
               ),
             ),
             if (selected)
-              const Text(
+              Text(
                 '✓',
                 style: TextStyle(
-                  color: Color(0xFFFFFAED),
+                  color: selectedForeground,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -1633,20 +1659,19 @@ class _HabitPresetTile extends StatelessWidget {
         ),
         padding: EdgeInsets.symmetric(horizontal: compact ? 4 : 6, vertical: 3),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(preset.emoji, style: TextStyle(fontSize: compact ? 11 : 12)),
             SizedBox(width: compact ? 3 : 4),
-            Expanded(
-              child: Text(
-                preset.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  fontSize: compact ? 7.8 : 8.4,
-                  height: 1,
-                  color: selected ? Colors.white : const Color(0xFF5E523A),
-                  fontWeight: FontWeight.w700,
-                ),
+            Text(
+              preset.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                fontSize: compact ? 7.8 : 8.4,
+                height: 1,
+                color: selected ? Colors.white : const Color(0xFF5E523A),
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],

@@ -567,8 +567,7 @@ class _IslandMapCard extends ConsumerWidget {
                       initialZoom: compact ? 13.4 : 14.2,
                       onTap: (_, point) {
                         if (state.mapDrawingEnabled) {
-                          notifier
-                              .addMapSketchPoint(gcj02ToWgs84(point));
+                          notifier.addMapSketchPoint(gcj02ToWgs84(point));
                         }
                       },
                     ),
@@ -610,8 +609,7 @@ class _IslandMapCard extends ConsumerWidget {
                         PolylineLayer(
                           polylines: [
                             Polyline(
-                              points:
-                                  wgs84ToGcj02List(state.runSession.route),
+                              points: wgs84ToGcj02List(state.runSession.route),
                               strokeWidth: 6,
                               color: const Color(0xFF19C8B9),
                             ),
@@ -621,8 +619,7 @@ class _IslandMapCard extends ConsumerWidget {
                         PolylineLayer(
                           polylines: [
                             Polyline(
-                              points:
-                                  wgs84ToGcj02List(state.mapSketchPoints),
+                              points: wgs84ToGcj02List(state.mapSketchPoints),
                               strokeWidth: 5,
                               color: const Color(0xFFF6B33B),
                               pattern: StrokePattern.dashed(segments: [10, 6]),
@@ -633,8 +630,7 @@ class _IslandMapCard extends ConsumerWidget {
                         PolygonLayer(
                           polygons: [
                             Polygon(
-                              points:
-                                  wgs84ToGcj02List(state.mapSketchPoints),
+                              points: wgs84ToGcj02List(state.mapSketchPoints),
                               color: const Color(0x55F5C31C),
                               borderColor: const Color(0xFFF5C31C),
                               borderStrokeWidth: 3,
@@ -1417,142 +1413,99 @@ class _SettingsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return _SectionCard(
-      title: l10n.t('settings'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _BottomSheetSelectRow<SupportedLocale>(
-            label: l10n.t('language'),
-            value: settings.locale,
-            values: SupportedLocale.values,
-            labelBuilder: (item) => _supportedLocaleLabel(item),
-            onChanged: (value) =>
-                onSaveSettings(settings.copyWith(locale: value)),
-          ),
-          _BottomSheetSelectRow<AppThemeMode>(
-            label: l10n.t('theme'),
-            value: settings.themeMode,
-            values: AppThemeMode.values,
-            labelBuilder: (item) => _themeLabel(item, l10n),
-            onChanged: (value) =>
-                onSaveSettings(settings.copyWith(themeMode: value)),
-          ),
-          _BottomSheetSelectRow<MapThemeOption>(
-            label: l10n.t('mapTheme'),
-            value: settings.mapTheme,
-            values: MapThemeOption.values,
-            labelBuilder: (item) => _mapThemeLabel(item, l10n),
-            onChanged: (value) =>
-                onSaveSettings(settings.copyWith(mapTheme: value)),
-          ),
-          _BottomSheetSelectRow<ComicStyle>(
-            label: l10n.t('comicStyle'),
-            value: settings.comicStyle,
-            values: ComicStyle.values,
-            labelBuilder: (item) => _comicStyleLabel(item, l10n),
-            onChanged: (value) =>
-                onSaveSettings(settings.copyWith(comicStyle: value)),
-          ),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: AnimalCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l10n.t('aiStudio'),
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.t('settings'),
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+        const SizedBox(height: 14),
+        _BottomSheetSelectRow<SupportedLocale>(
+          label: l10n.t('language'),
+          value: settings.locale,
+          values: SupportedLocale.values,
+          labelBuilder: (item) => _supportedLocaleLabel(item),
+          onChanged: (value) =>
+              onSaveSettings(settings.copyWith(locale: value)),
+        ),
+        _BottomSheetSelectRow<AppThemeMode>(
+          label: l10n.t('theme'),
+          value: settings.themeMode,
+          values: AppThemeMode.values,
+          labelBuilder: (item) => _themeLabel(item, l10n),
+          onChanged: (value) =>
+              onSaveSettings(settings.copyWith(themeMode: value)),
+        ),
+        _BottomSheetSelectRow<MapThemeOption>(
+          label: l10n.t('mapTheme'),
+          value: settings.mapTheme,
+          values: MapThemeOption.values,
+          labelBuilder: (item) => _mapThemeLabel(item, l10n),
+          onChanged: (value) =>
+              onSaveSettings(settings.copyWith(mapTheme: value)),
+        ),
+        _BottomSheetSelectRow<ComicStyle>(
+          label: l10n.t('comicStyle'),
+          value: settings.comicStyle,
+          values: ComicStyle.values,
+          labelBuilder: (item) => _comicStyleLabel(item, l10n),
+          onChanged: (value) =>
+              onSaveSettings(settings.copyWith(comicStyle: value)),
+        ),
+        const SizedBox(height: 16),
+        SizedBox(
+          width: double.infinity,
+          child: AnimalCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.t('aiStudio'),
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
-                      AnimalButton(
-                        type: AnimalButtonType.primary,
-                        size: AnimalButtonSize.small,
-                        onPressed: onEditAiSettings,
-                        child: Text(l10n.t('editAi')),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  _ReadOnlyFieldCard(
-                    title: l10n.t('baseUrl'),
-                    value: settings.aiBaseUrl,
-                  ),
-                  const SizedBox(height: 8),
-                  _ReadOnlyFieldCard(
-                    title: l10n.t('textModel'),
-                    value: settings.aiTextModel,
-                  ),
-                  const SizedBox(height: 8),
-                  _ReadOnlyFieldCard(
-                    title: l10n.t('imageModel'),
-                    value: settings.aiImageModel,
-                  ),
-                  const SizedBox(height: 8),
-                  _ReadOnlyFieldCard(
-                    title: l10n.t('apiKey'),
-                    value: settings.aiApiKey.isEmpty
-                        ? l10n.t('aiMissing')
-                        : l10n.t('aiConfigured'),
-                  ),
-                ],
-              ),
+                    ),
+                    AnimalButton(
+                      type: AnimalButtonType.primary,
+                      size: AnimalButtonSize.small,
+                      onPressed: onEditAiSettings,
+                      child: Text(l10n.t('editAi')),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                _ReadOnlyFieldCard(
+                  title: l10n.t('baseUrl'),
+                  value: settings.aiBaseUrl,
+                ),
+                const SizedBox(height: 8),
+                _ReadOnlyFieldCard(
+                  title: l10n.t('textModel'),
+                  value: settings.aiTextModel,
+                ),
+                const SizedBox(height: 8),
+                _ReadOnlyFieldCard(
+                  title: l10n.t('imageModel'),
+                  value: settings.aiImageModel,
+                ),
+                const SizedBox(height: 8),
+                _ReadOnlyFieldCard(
+                  title: l10n.t('apiKey'),
+                  value: settings.aiApiKey.isEmpty
+                      ? l10n.t('aiMissing')
+                      : l10n.t('aiConfigured'),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: AnimalCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l10n.t('identityCenter'),
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ),
-                      AnimalButton(
-                        type: AnimalButtonType.defaultType,
-                        size: AnimalButtonSize.small,
-                        onPressed: onIdentity,
-                        child: Text(l10n.t('switchIdentity')),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      AnimalBadge(
-                        label: session.isGuest
-                            ? l10n.t('guest')
-                            : l10n.t('wechat'),
-                      ),
-                      AnimalBadge(
-                        label:
-                            'Lv.${session.level} ${_displayNickname(session, l10n)}',
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Text(l10n.t('identityHint')),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          _PermissionBoard(onEnsurePermission: onEnsurePermission),
-          const SizedBox(height: 16),
-          AnimalCard(
-            color: 'app-yellow',
+        ),
+        const SizedBox(height: 16),
+        SizedBox(
+          width: double.infinity,
+          child: AnimalCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1560,37 +1513,82 @@ class _SettingsCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        l10n.t('vipPitchTitle'),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        l10n.t('identityCenter'),
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ),
                     AnimalButton(
-                      type: settings.vipEnabled
-                          ? AnimalButtonType.primary
-                          : AnimalButtonType.defaultType,
+                      type: AnimalButtonType.defaultType,
                       size: AnimalButtonSize.small,
-                      onPressed: onToggleVip,
-                      child: Text(
-                        settings.vipEnabled
-                            ? l10n.t('vipActive')
-                            : l10n.t('activateVip'),
-                      ),
+                      onPressed: onIdentity,
+                      child: Text(l10n.t('switchIdentity')),
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.t('vipPitchBody'),
-                  style: const TextStyle(color: Colors.white),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    AnimalBadge(
+                      label: session.isGuest
+                          ? l10n.t('guest')
+                          : l10n.t('wechat'),
+                    ),
+                    AnimalBadge(
+                      label:
+                          'Lv.${session.level} ${_displayNickname(session, l10n)}',
+                    ),
+                  ],
                 ),
+                const SizedBox(height: 10),
+                Text(l10n.t('identityHint')),
               ],
             ),
           ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 16),
+        _PermissionBoard(onEnsurePermission: onEnsurePermission),
+        const SizedBox(height: 16),
+        AnimalCard(
+          color: 'app-yellow',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.t('vipPitchTitle'),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  AnimalButton(
+                    type: settings.vipEnabled
+                        ? AnimalButtonType.primary
+                        : AnimalButtonType.defaultType,
+                    size: AnimalButtonSize.small,
+                    onPressed: onToggleVip,
+                    child: Text(
+                      settings.vipEnabled
+                          ? l10n.t('vipActive')
+                          : l10n.t('activateVip'),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.t('vipPitchBody'),
+                style: const TextStyle(color: Colors.white),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
@@ -1612,6 +1610,7 @@ class _BottomSheetSelectRow<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.animalIslandTheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: GestureDetector(
@@ -1628,18 +1627,48 @@ class _BottomSheetSelectRow<T> extends StatelessWidget {
                       Text(
                         label,
                         style: Theme.of(context).textTheme.labelMedium
-                            ?.copyWith(color: const Color(0xFF7F745E)),
+                            ?.copyWith(color: theme.textSecondary),
                       ),
                       const SizedBox(height: 6),
-                      Text(
-                        labelBuilder(value),
-                        style: Theme.of(context).textTheme.titleMedium,
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: theme.primarySoft.withValues(
+                              alpha: theme.mode == AnimalIslandThemeMode.day
+                                  ? 0.88
+                                  : 1,
+                            ),
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(
+                              color: theme.primary.withValues(alpha: 0.28),
+                              width: 1.5,
+                            ),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            child: Text(
+                              labelBuilder(value),
+                              style: Theme.of(context).textTheme.labelMedium
+                                  ?.copyWith(
+                                    color:
+                                        theme.mode == AnimalIslandThemeMode.day
+                                        ? theme.primaryActive
+                                        : theme.primary,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                            ),
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(width: 12),
-                const Text('▾', style: TextStyle(fontSize: 18)),
+                Text('▾', style: TextStyle(fontSize: 18, color: theme.primary)),
               ],
             ),
           ),
@@ -1682,19 +1711,21 @@ class _ReadOnlyFieldCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.animalIslandTheme;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: context.animalIslandTheme.surface,
+        color: theme.mode == AnimalIslandThemeMode.day
+            ? theme.surface
+            : theme.surfaceMuted,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: context.animalIslandTheme.borderLight,
-          width: 2,
-        ),
-        boxShadow: const [
+        border: Border.all(color: theme.borderLight, width: 2),
+        boxShadow: [
           BoxShadow(
-            color: Color(0x22556345),
+            color: theme.inputShadow.withValues(
+              alpha: theme.mode == AnimalIslandThemeMode.day ? 0.18 : 0.52,
+            ),
             blurRadius: 0,
             offset: Offset(0, 2),
           ),
@@ -1707,7 +1738,7 @@ class _ReadOnlyFieldCard extends StatelessWidget {
             title,
             style: Theme.of(
               context,
-            ).textTheme.labelMedium?.copyWith(color: const Color(0xFF7F745E)),
+            ).textTheme.labelMedium?.copyWith(color: theme.textSecondary),
           ),
           const SizedBox(height: 6),
           Text(value, softWrap: true, overflow: TextOverflow.visible),
