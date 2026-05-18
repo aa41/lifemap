@@ -542,6 +542,33 @@ class _RootShellPageState extends ConsumerState<RootShellPage>
     );
   }
 
+  Future<TimeOfDay?> _showAnimalTimePicker({
+    required String title,
+    required TimeOfDay initialTime,
+  }) async {
+    final now = DateTime.now();
+    final l10n = AppLocalizations.of(context);
+    final picked = await showAnimalDateTimePicker(
+      context: context,
+      mode: AnimalDateTimePickerMode.time,
+      title: title,
+      confirmText: l10n.t('save'),
+      cancelText: l10n.t('cancel'),
+      minuteStep: 5,
+      initialValue: DateTime(
+        now.year,
+        now.month,
+        now.day,
+        initialTime.hour,
+        initialTime.minute,
+      ),
+    );
+    if (picked == null) {
+      return null;
+    }
+    return TimeOfDay.fromDateTime(picked);
+  }
+
   Future<void> _showSleepDialog() async {
     final l10n = AppLocalizations.of(context);
     final noteController = TextEditingController();
@@ -560,8 +587,8 @@ class _RootShellPageState extends ConsumerState<RootShellPage>
               label: l10n.t('sleepAt'),
               value: _formatTimeOfDay(bedtime),
               onTap: () async {
-                final picked = await showTimePicker(
-                  context: context,
+                final picked = await _showAnimalTimePicker(
+                  title: l10n.t('sleepAt'),
                   initialTime: bedtime,
                 );
                 if (picked != null) {
@@ -574,8 +601,8 @@ class _RootShellPageState extends ConsumerState<RootShellPage>
               label: l10n.t('wakeAt'),
               value: _formatTimeOfDay(waketime),
               onTap: () async {
-                final picked = await showTimePicker(
-                  context: context,
+                final picked = await _showAnimalTimePicker(
+                  title: l10n.t('wakeAt'),
                   initialTime: waketime,
                 );
                 if (picked != null) {
@@ -997,9 +1024,12 @@ class _RootShellPageState extends ConsumerState<RootShellPage>
                     onPressed: reminderTimes.length >= 6
                         ? null
                         : () async {
-                            final picked = await showTimePicker(
-                              context: context,
-                              initialTime: const TimeOfDay(hour: 21, minute: 0),
+                            final picked = await _showAnimalTimePicker(
+                              title: l10n.t('habitAddReminderTime'),
+                              initialTime: const TimeOfDay(
+                                hour: 21,
+                                minute: 0,
+                              ),
                             );
                             if (picked == null) {
                               return;
