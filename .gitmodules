@@ -1,0 +1,3 @@
+[submodule "reference/animal_island_ui_flutter"]
+	path = reference/animal_island_ui_flutter
+	url = git@github.com:aa41/animal_island_ui_flutter.git
